@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;background:transparent}
+.caja{background:#2b2f2e;border:10px solid #7a4a24;border-radius:10px;padding:14px;color:#f0f0e8;max-width:960px;margin:auto}
+h3{margin:0 0 10px;font-size:22px;text-align:center;letter-spacing:1px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
+button{font:inherit;font-size:15px;cursor:pointer;border-radius:18px;padding:6px 14px;border:2px solid #93ccff;background:transparent;color:#93ccff}
+button.ej{border-color:#f6d860;color:#f6d860;min-width:52px}
+button.an{border-color:#f0f0e8;color:#f0f0e8}button.an.on{background:#f0f0e8;color:#2b2f2e}
+button.on{background:#93ccff;color:#2b2f2e}button.ej.on{background:#f6d860;color:#2b2f2e}
+.tema{text-align:center;font-size:16px;margin:4px 0 10px;min-height:20px}
+.video{position:relative;padding-top:56.25%}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:6px}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e62117;color:#fff;font-size:20px;font-weight:bold;padding:12px 24px;border-radius:14px;box-shadow:0 4px 14px #0008}.video:hover .play{background:#ff3b30}
+</style></head><body><div class="caja"><h3>PAU MADRID · Matemáticas II · Exámenes resueltos en vídeo</h3>
+<div class="fila" id="ans"></div><div class="fila" id="exs"></div><div class="fila" id="ejs"></div><div class="tema" id="tema"></div>
+<div class="video"><iframe id="yt" title="Vídeo del ejercicio" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
+<script>
+const D = [{"anio": "2025", "examenes": [{"examen": "Modelo", "videos": [{"ej": "1.1", "tema": "Matriz inversa, rango y Rouché", "id": "M_pGryUguH8"}, {"ej": "1.2", "tema": "Problema de sistema de ecuaciones", "id": "TXuh1g968bw"}, {"ej": "2.1", "tema": "Función a trozos, extremos y área", "id": "pVSt2jd6l08"}, {"ej": "2.2", "tema": "Paridad, L'Hôpital y por partes", "id": "pgmq1zVNWZY"}, {"ej": "3.1", "tema": "Plano mediador y recta paralela", "id": "TXulHHjKbRU"}, {"ej": "3.2", "tema": "Tres planos y proyecciones", "id": "wdElSwYxTa0"}, {"ej": "4", "tema": "Binomial y aproximación normal", "id": "-g6bvfGp4j0"}]}]}];
+const $ = id => document.getElementById(id);
+function boton(txt, cls, f){const b=document.createElement('button');b.textContent=txt;b.className=cls;b.onclick=f;return b}
+function marca(cont, b){[...cont.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function video(v, b, auto){marca($('ejs'), b);$('tema').textContent='Ejercicio '+v.ej+' · '+v.tema;
+  $('yt').src='https://www.youtube.com/embed/'+v.id+'?rel=0'+(auto?'&autoplay=1':'')}
+function examen(e, b, auto){marca($('exs'), b);$('ejs').innerHTML='';
+  e.videos.forEach((v,i)=>{const bb=boton(v.ej,'ej',()=>video(v,bb,true));$('ejs').appendChild(bb);if(i==0)video(v,bb,auto)})}
+function anio(a, b){marca($('ans'), b);$('exs').innerHTML='';
+  a.examenes.forEach((e,i)=>{const bb=boton(e.examen,'',()=>examen(e,bb,false));$('exs').appendChild(bb);if(i==0)examen(e,bb,false)})}
+D.forEach((a,i)=>{const b=boton(a.anio,'an',()=>anio(a,b));$('ans').appendChild(b);if(i==0)anio(a,b)});
+</script></body></html>
